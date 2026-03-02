@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lux-engine demo</title>
+  <title>Neon Arena — lux-engine demo</title>
   <style>
     * { margin: 0; padding: 0; }
     body { background: #111; overflow: hidden; }
     canvas { display: block; width: 100vw; height: 100vh; }
     #hud {
       position: fixed; top: 12px; left: 12px;
-      color: #0f0; font: 14px monospace;
+      color: #0f0; font: 14px/1.5 monospace;
       pointer-events: none; z-index: 10;
+      text-shadow: 0 0 8px rgba(0,255,0,0.4);
     }
   </style>
-  <script type="module" crossorigin src="/lux-engine-demo/assets/index-CsHPxuBY.js"></script>
+  <script type="module" crossorigin src="/lux-engine-demo/assets/index-C32bpBIl.js"></script>
 </head>
 <body>
-  <div id="hud"></div>
+  <div id="hud">Loading...</div>
   <canvas id="canvas"></canvas>
 </body>
 </html>
