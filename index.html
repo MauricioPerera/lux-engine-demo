@@ -2,23 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Neon Arena — lux-engine demo</title>
   <style>
-    * { margin: 0; padding: 0; }
-    body { background: #111; overflow: hidden; }
-    canvas { display: block; width: 100vw; height: 100vh; }
-    #hud {
-      position: fixed; top: 12px; left: 12px;
-      color: #0f0; font: 14px/1.5 monospace;
-      pointer-events: none; z-index: 10;
-      text-shadow: 0 0 8px rgba(0,255,0,0.4);
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+    canvas {
+      display: block; width: 100%; height: 100%;
+      touch-action: none;          /* kill all browser gestures */
     }
+    #hud {
+      position: fixed; top: 8px; left: 8px; right: 8px;
+      color: #0f0; font: 13px/1.4 monospace;
+      pointer-events: none; z-index: 10;
+      text-shadow: 0 0 6px rgba(0,255,0,0.35);
+    }
+    @media (max-width: 600px) { #hud { font-size: 11px; top: 4px; left: 4px; } }
+
+    /* ── Joystick overlays ── */
+    .joy-zone {
+      position: fixed; bottom: 0; width: 50%; height: 45%;
+      pointer-events: auto; z-index: 15;
+    }
+    #joy-zone-l { left: 0; }
+    #joy-zone-r { right: 0; }
+    .joy-base {
+      display: none; position: fixed;
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      transform: translate(-50%, -50%);
+      pointer-events: none; z-index: 16;
+    }
+    .joy-knob {
+      display: none; position: fixed;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.4);
+      transform: translate(-50%, -50%);
+      pointer-events: none; z-index: 17;
+    }
+    #joy-knob-l, #joy-base-l { /* green tint */ border-color: rgba(0,255,100,0.3); }
+    #joy-knob-r, #joy-base-r { /* cyan tint */  border-color: rgba(0,200,255,0.3); }
+    #joy-knob-l { background: rgba(0,255,100,0.2); }
+    #joy-knob-r { background: rgba(0,200,255,0.2); }
+
+    .touch-label {
+      position: fixed; bottom: 8px;
+      color: rgba(255,255,255,0.25); font: 11px monospace;
+      pointer-events: none; z-index: 18; text-align: center;
+    }
+    #lbl-l { left: 0; width: 50%; }
+    #lbl-r { right: 0; width: 50%; }
+
+    /* hide touch UI on desktop */
+    .desktop .joy-zone, .desktop .joy-base,
+    .desktop .joy-knob, .desktop .touch-label { display: none !important; }
   </style>
-  <script type="module" crossorigin src="/lux-engine-demo/assets/index-C32bpBIl.js"></script>
+  <script type="module" crossorigin src="/lux-engine-demo/assets/index-R7EvCRJV.js"></script>
 </head>
 <body>
   <div id="hud">Loading...</div>
   <canvas id="canvas"></canvas>
+
+  <!-- Touch joystick zones + visuals -->
+  <div id="joy-zone-l" class="joy-zone"></div>
+  <div id="joy-zone-r" class="joy-zone"></div>
+  <div id="joy-base-l" class="joy-base"></div>
+  <div id="joy-base-r" class="joy-base"></div>
+  <div id="joy-knob-l" class="joy-knob"></div>
+  <div id="joy-knob-r" class="joy-knob"></div>
+  <div id="lbl-l" class="touch-label">MOVE</div>
+  <div id="lbl-r" class="touch-label">AIM + FIRE</div>
+
 </body>
 </html>
